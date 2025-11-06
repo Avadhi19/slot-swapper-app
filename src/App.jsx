@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 
-// --- Integrated Styles (UPDATED FOR DARK THEME) ---
 const styles = `
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
@@ -11,7 +10,6 @@ const styles = `
   }
 
   :root {
-    /* Colorful buttons */
     --primary-50: #eff6ff;
     --primary-100: #dbeafe;
     --primary-200: #bfdbfe;
@@ -33,7 +31,6 @@ const styles = `
     --danger-500: #ef4444;
     --danger-600: #dc2626;
     
-    /* Black and white theme (Adjusted for dark mode contrast) */
     --neutral-50: #ffffff;
     --neutral-100: #f5f5f5;
     --neutral-200: #e5e5e5;
@@ -45,12 +42,11 @@ const styles = `
     --neutral-800: #262626;
     --neutral-900: #171717;
 
-    /* Custom Dark Mode Colors */
-    --dark-bg: #121212; /* Main background */
-    --dark-panel: #1e1e1e; /* Panel/Card background */
-    --dark-border: #333333; /* Border color */
-    --dark-text: #ffffff; /* Primary text color */
-    --dark-muted-text: #a3a3a3; /* Muted text color (light gray) */
+    --dark-bg: #121212;
+    --dark-panel: #1e1e1e;
+    --dark-border: #333333;
+    --dark-text: #ffffff;
+    --dark-muted-text: #a3a3a3;
   }
 
   body {
@@ -58,8 +54,8 @@ const styles = `
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     font-size: 15px;
     line-height: 1.6;
-    color: var(--dark-text); /* Primary text color is white */
-    background: var(--dark-bg); /* Main background is dark */
+    color: var(--dark-text);
+    background: var(--dark-bg);
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -71,14 +67,13 @@ const styles = `
     padding: 2.5rem 2rem;
   }
 
-  /* APP HEADER */
   .app-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 2rem;
     padding: 2rem 2.5rem;
-    background: var(--dark-panel); /* Dark panel background */
+    background: var(--dark-panel);
     border-radius: 20px;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.2);
     margin-bottom: 3rem;
@@ -101,20 +96,20 @@ const styles = `
   .app-title {
     font-size: 2.25rem;
     font-weight: 900;
-    color: var(--dark-text); /* White text */
+    color: var(--dark-text);
     letter-spacing: -1px;
     margin: 0;
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
   }
 
   .app-header .muted-small {
-    color: var(--dark-muted-text); /* Gray text */
+    color: var(--dark-muted-text);
     font-size: 0.875rem;
     font-weight: 500;
   }
 
   .app-header .font-medium {
-    color: var(--dark-text); /* White text */
+    color: var(--dark-text);
     font-weight: 700;
   }
 
@@ -125,7 +120,6 @@ const styles = `
     align-items: center;
   }
 
-  /* BUTTONS (Colors preserved via variables) */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -237,7 +231,6 @@ const styles = `
     padding: 0.875rem 1.75rem;
   }
   
-  /* PANELS / CARDS (Dark Themed) */
   .panel {
     background: var(--dark-panel);
     border-radius: 16px;
@@ -255,12 +248,12 @@ const styles = `
   .panel.yellow {
     background: var(--dark-panel);
     border: 2px solid var(--dark-border);
-    border-left: 4px solid var(--warning-500); /* Use warning color for accent */
+    border-left: 4px solid var(--warning-500);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   }
 
   .panel.gray {
-    background: #282828; /* Slightly lighter dark panel for contrast */
+    background: #282828;
     border: 2px solid var(--dark-border);
     border-left: 4px solid var(--neutral-500);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
@@ -269,7 +262,7 @@ const styles = `
   .slot-card {
     background: var(--dark-panel);
     border: 2px solid var(--dark-border);
-    border-left: 4px solid var(--dark-text); /* Use white for accent */
+    border-left: 4px solid var(--dark-text);
     transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
@@ -301,7 +294,7 @@ const styles = `
   .title {
     font-size: 1.75rem;
     font-weight: 800;
-    color: var(--dark-text); /* White text */
+    color: var(--dark-text);
     margin-bottom: 1.25rem;
     letter-spacing: -0.75px;
     line-height: 1.2;
@@ -312,23 +305,23 @@ const styles = `
     font-weight: 700;
     margin-bottom: 0.5rem;
     letter-spacing: -0.25px;
-    color: var(--dark-text); /* White text */
+    color: var(--dark-text);
   }
 
   .muted-small {
-    color: var(--dark-muted-text); /* Gray text */
+    color: var(--dark-muted-text);
     font-size: 0.875rem;
     line-height: 1.5;
   }
 
   .font-medium {
     font-weight: 600;
-    color: var(--dark-text); /* White text */
+    color: var(--dark-text);
   }
 
   .text-xs {
     font-size: 0.75rem;
-    color: var(--dark-muted-text); /* Gray text */
+    color: var(--dark-muted-text);
   }
 
   .main-grid {
@@ -416,7 +409,7 @@ const styles = `
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.85); /* Darker backdrop */
+    background: rgba(0, 0, 0, 0.85);
     backdrop-filter: blur(4px);
     padding: 1rem;
     z-index: 60;
@@ -425,11 +418,11 @@ const styles = `
   .modal {
     width: 100%;
     max-width: 480px;
-    background: var(--dark-panel); /* Dark panel background */
+    background: var(--dark-panel);
     border-radius: 16px;
     padding: 2rem;
     box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
-    border: 2px solid var(--dark-border); /* Dark border */
+    border: 2px solid var(--dark-border);
   }
 
   .modal h2 {
@@ -445,18 +438,18 @@ const styles = `
   select {
     width: 100%;
     padding: 0.875rem 1rem;
-    border: 2px solid var(--dark-border); /* Dark border */
+    border: 2px solid var(--dark-border);
     border-radius: 10px;
     font-size: 0.9375rem;
     transition: all 200ms ease;
-    background: #282828; /* Slightly lighter dark panel for input */
-    color: var(--dark-text); /* White text */
+    background: #282828;
+    color: var(--dark-text);
   }
 
   input:focus,
   select:focus {
     outline: none;
-    border-color: var(--dark-text); /* White focus border */
+    border-color: var(--dark-text);
     box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1);
   }
 
@@ -467,7 +460,7 @@ const styles = `
   label {
     display: block;
     font-size: 0.875rem;
-    color: var(--dark-muted-text); /* Gray text */
+    color: var(--dark-muted-text);
     margin-bottom: 0.5rem;
     font-weight: 600;
   }
@@ -480,7 +473,6 @@ const styles = `
     font-weight: 700;
   }
 
-  /* Button Groups */
   .btn-group {
     display: flex;
     gap: 0.875rem;
@@ -558,14 +550,12 @@ const styles = `
   }
 `;
 
-// Inject styles into document
 if (typeof document !== 'undefined') {
   const styleSheet = document.createElement('style');
   styleSheet.textContent = styles;
   document.head.appendChild(styleSheet);
 }
 
-// --- Firebase Imports ---
 import { initializeApp } from 'firebase/app';
 import {
   getAuth,
@@ -590,7 +580,6 @@ import {
   deleteDoc,
 } from 'firebase/firestore';
 
-// --- Firebase Configuration ---
 const firebaseConfig = {
   apiKey: 'AIzaSyDNZiagz9FeRbI7Hn3yQe5N_Z5eidzXb8A',
   authDomain: 'my-slotswapper.firebaseapp.com',
@@ -601,12 +590,10 @@ const firebaseConfig = {
   measurementId: 'G-1Z6CY6Y3MQ',
 };
 
-// --- Database Paths ---
 const eventsPath = `events`;
 const requestsPath = `swapRequests`;
 const usersPath = `users`;
 
-// Helper: safe wrappers to avoid calling Firestore on server (SSR) or when initialization failed
 function isClient() {
   return typeof window !== 'undefined';
 }
@@ -697,11 +684,9 @@ function SwapModal({ mySwappableSlots, slotToRequest, onClose, onSendRequest }) 
 }
 
 export default function App() {
-  // Firebase refs will be initialized only on the client to avoid "Service firestore is not available" errors
   const firebaseRef = useRef({ app: null, auth: null, db: null });
   const [firebaseReady, setFirebaseReady] = useState(false);
 
-  // --- App state ---
   const [user, setUser] = useState(null);
   const [userProfile, setUserProfile] = useState(null);
   const [isAuthReady, setIsAuthReady] = useState(false);
@@ -722,9 +707,8 @@ export default function App() {
     setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), duration);
   };
 
-  // Initialize firebase only on client
   useEffect(() => {
-    if (!isClient()) return; // don't run on server
+    if (!isClient()) return; 
 
     try {
       if (!firebaseRef.current.app) {
@@ -736,7 +720,6 @@ export default function App() {
       setFirebaseReady(true);
     } catch (e) {
       console.error('Firebase initialization failed (client-only).', e);
-      // keep firebaseReady false so UI can show auth safely
     }
   }, []);
 
@@ -760,10 +743,9 @@ export default function App() {
     return () => unsubscribe();
   }, [firebaseReady]);
 
-  // Load user profile when user logs in
   useEffect(() => {
     if (!firebaseReady) {
-      setIsAuthReady(true); // allow AuthPage to render while firebase is not ready
+      setIsAuthReady(true);
       return;
     }
 
@@ -793,7 +775,6 @@ export default function App() {
     return () => unsubscribe();
   }, [firebaseReady, user]);
 
-  // Fetch employees for Admin dropdown
   useEffect(() => {
     if (!firebaseReady) return;
     const db = firebaseRef.current.db;
@@ -815,14 +796,12 @@ export default function App() {
     }
   }, [firebaseReady, userProfile]);
 
-  // Main data listeners (role-based)
   useEffect(() => {
     if (!firebaseReady) return;
     const db = firebaseRef.current.db;
     if (!db || !isAuthReady) return;
 
     if (!userProfile) {
-      // Clear data if no profile
       setMySlots([]);
       setOfficialMeetings([]);
       setMarketplaceSlots([]);
@@ -850,7 +829,6 @@ export default function App() {
       }
 
       const qMarketplace = query(collection(db, eventsPath), where('status', '==', 'SWAPPABLE'));
-      // Note: Firestore doesn't support != easily on client without indexes; we filter client-side
       const unsubMarketplace = onSnapshot(qMarketplace, (snapshot) => {
         setMarketplaceSlots(snapshot.docs.map((d) => ({ id: d.id, ...d.data() })).filter((s) => s.ownerId !== user.uid));
       });
@@ -873,7 +851,6 @@ export default function App() {
     }
   }, [firebaseReady, isAuthReady, userProfile, user]);
 
-  // --- Core functions ---
   const handleCreateEvent = async (e) => {
     e.preventDefault();
     const title = e.target.title.value;
@@ -949,7 +926,6 @@ export default function App() {
 
   const handleCompleteTask = async (event) => {
     if (!firebaseRef.current.db) return;
-    // only the owner can mark their personal task completed
     if (!(user && userProfile && userProfile.role === 'Employee' && event.type === 'PERSONAL_TASK' && event.ownerId === user.uid)) {
       console.error('Permission Denied: You cannot complete this task.');
       return;
@@ -968,7 +944,6 @@ export default function App() {
 
   const handleDeleteTask = async (event) => {
     if (!firebaseRef.current.db) return;
-    // only the owner can delete their personal task
     if (!(user && userProfile && event.ownerId === user.uid)) {
       console.error('Permission Denied: You cannot delete this task.');
       return;
@@ -1102,7 +1077,6 @@ export default function App() {
     }
   };
 
-  // Modal controls
   const openModal = (slot) => {
     setSlotToRequest(slot);
     setIsModalOpen(true);
@@ -1112,14 +1086,11 @@ export default function App() {
     setSlotToRequest(null);
   };
 
-  // AuthPage component
   const AuthPage = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    // Split name state into first and last name to match the image
     const [firstName, setFirstName] = useState(''); 
     const [lastName, setLastName] = useState('');
-    // Role selection is removed from the visible form but still defaults to Employee for sign up logic
     const [role] = useState('Employee'); 
     const [isLogin, setIsLogin] = useState(true);
     const [error, setError] = useState('');
@@ -1128,7 +1099,6 @@ export default function App() {
       e.preventDefault();
       setError('');
 
-      // If firebase is not ready, show an error instead of crashing
       if (!firebaseRef.current.auth || !firebaseRef.current.db) {
         setError('Firebase is not initialized yet. Please wait and try again.');
         return;
@@ -1138,16 +1108,15 @@ export default function App() {
         if (isLogin) {
           await signInWithEmailAndPassword(firebaseRef.current.auth, email, password);
         } else {
-          // --- SIGN UP LOGIC (Updated to use first/last name) ---
           if (!firstName || !lastName) {
             setError('Please enter your first and last name.');
             return;
           }
-          const name = `${firstName} ${lastName}`; // Combine for storage/display
+          const name = `${firstName} ${lastName}`;
           
           const userCredential = await createUserWithEmailAndPassword(firebaseRef.current.auth, email, password);
           await setDoc(doc(firebaseRef.current.db, usersPath, userCredential.user.uid), {
-            name, // Stores combined name
+            name,
             email,
             role,
           });
@@ -1158,13 +1127,12 @@ export default function App() {
     };
 
     return (
-      // *** AUTH PAGE DARK THEME STYLES APPLIED HERE ***
       <div className="auth-wrapper" style={{ 
         minHeight: '100vh', 
         display: 'flex', 
         justifyContent: 'center', 
         alignItems: 'center', 
-        backgroundColor: 'var(--dark-bg)', // Main dark background
+        backgroundColor: 'var(--dark-bg)',
         padding: '1rem'
       }}>
         <div className="auth-card" style={{ 
@@ -1172,7 +1140,7 @@ export default function App() {
           width: '100%', 
           padding: '2rem', 
           borderRadius: '8px', 
-          backgroundColor: 'var(--dark-panel)', // Panel background
+          backgroundColor: 'var(--dark-panel)',
           boxShadow: '0 4px 12px rgba(0, 0, 0, 0.5)'
         }}>
           <h2 className="text-3xl font-bold" style={{ color: 'var(--dark-text)', marginBottom: '0.25rem' }}>
@@ -1181,7 +1149,7 @@ export default function App() {
           <p className="muted-small" style={{ color: 'var(--dark-muted-text)', marginBottom: '2rem' }}>
             Already have an account? 
             <button type="button" onClick={() => setIsLogin(!isLogin)} style={{ 
-              color: '#9086FF', // Main link color (Purple)
+              color: '#9086FF',
               background: 'transparent', 
               border: 'none', 
               marginLeft: '0.25rem', 
@@ -1197,7 +1165,6 @@ export default function App() {
           <form onSubmit={handleSubmit} className="mt-6">
             {!isLogin && (
               <>
-                {/* First Name and Last Name fields, side-by-side */}
                 <div style={{ display: 'flex', gap: '1rem', marginBottom: '1rem' }}>
                   <input className="auth-input" style={{ flex: 1, backgroundColor: '#282828', color: 'var(--dark-text)', border: '1px solid var(--dark-border)', padding: '0.75rem 1rem', borderRadius: '8px' }} type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder="First Name" required />
                   <input className="auth-input" style={{ flex: 1, backgroundColor: '#282828', color: 'var(--dark-text)', border: '1px solid var(--dark-border)', padding: '0.75rem 1rem', borderRadius: '8px' }} type="text" value={lastName} onChange={(e) => setLastName(e.target.value)} placeholder="Last Name" required />
@@ -1211,7 +1178,6 @@ export default function App() {
 
             <div style={{ marginBottom: '1rem', position: 'relative' }}>
               <input className="auth-input" style={{ width: '100%', backgroundColor: '#282828', color: 'var(--dark-text)', border: '1px solid var(--dark-border)', padding: '0.75rem 1rem', borderRadius: '8px', paddingRight: '3rem' }} type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter your password" required />
-              {/* Eye icon for password visibility (stylistic element) */}
               <span style={{ position: 'absolute', right: '1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--dark-muted-text)', cursor: 'pointer' }}>
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
               </span>
@@ -1219,19 +1185,16 @@ export default function App() {
 
             {!isLogin && (
               <>
-                {/* Checkbox and Terms & Conditions link */}
                 <div style={{ display: 'flex', alignItems: 'center', marginBottom: '1.5rem' }}>
-                  {/* Custom styled checkbox for visual match */}
                   <input id="terms" type="checkbox" required style={{ 
                     marginRight: '0.5rem', 
                     appearance: 'none', 
                     width: '20px', 
                     height: '20px', 
-                    border: '2px solid var(--dark-text)', // White border
+                    border: '2px solid var(--dark-text)',
                     borderRadius: '4px', 
                     backgroundColor: 'transparent', 
                     cursor: 'pointer',
-                    // Basic styling for a checkmark on checked state
                     background: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'white\' stroke-width=\'3\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpolyline points=\'20 6 9 17 4 12\'%3E%3C/polyline%3E%3C/svg%3E") no-repeat center / 80% 80%'
                   }}/>
                   <label htmlFor="terms" className="muted-small" style={{ color: 'var(--dark-text)', fontSize: '0.95rem' }}>
@@ -1251,7 +1214,7 @@ export default function App() {
                 fontWeight: 700, 
                 borderRadius: '8px', 
                 border: 'none', 
-                backgroundColor: '#9086FF', // Main purple button color
+                backgroundColor: '#9086FF',
                 color: 'white',
                 cursor: 'pointer'
               }}>
@@ -1259,7 +1222,6 @@ export default function App() {
               </button>
             </div>
             
-            {/* Social Logins Section */}
             <div style={{ textAlign: 'center', margin: '1.5rem 0', color: 'var(--dark-muted-text)', position: 'relative' }}>
                 <span style={{ backgroundColor: 'var(--dark-panel)', padding: '0 10px', position: 'relative', zIndex: 1 }}>Or register with</span>
                 <hr style={{ position: 'absolute', top: '50%', left: 0, right: 0, border: 'none', borderTop: '1px solid #38304d' }}/>
@@ -1269,7 +1231,7 @@ export default function App() {
                 <button type="button" className="btn gray" style={{ 
                   flex: 1, 
                   padding: '0.75rem', 
-                  backgroundColor: '#282828', // Slightly lighter dark background
+                  backgroundColor: '#282828', 
                   color: 'var(--dark-text)', 
                   border: 'none', 
                   borderRadius: '8px',
@@ -1285,7 +1247,7 @@ export default function App() {
                 <button type="button" className="btn gray" style={{ 
                   flex: 1, 
                   padding: '0.75rem', 
-                  backgroundColor: '#282828', // Slightly lighter dark background
+                  backgroundColor: '#282828', 
                   color: 'var(--dark-text)', 
                   border: 'none', 
                   borderRadius: '8px',
@@ -1297,7 +1259,7 @@ export default function App() {
                   cursor: 'pointer'
                 }}>
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white" stroke="white" strokeWidth="0" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM12 4C16.4183 4 20 7.58172 20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4Z"></path><path d="M17.5 12C17.5 14.7614 15.2614 17 12.5 17C9.73858 17 7.5 14.7614 7.5 12C7.5 9.23858 9.73858 7 12.5 7C15.2614 7 17.5 9.23858 17.5 12Z" fill="black"/></svg>
-                     Apple 
+                    Apple 
                 </button>
             </div>
           </form>
@@ -1306,7 +1268,6 @@ export default function App() {
     );
   };
 
-  // Render gating
   if (!isAuthReady) {
     return (
       <div className="flex items-center justify-center min-h-screen text-xl font-semibold text-gray-700">Loading...</div>
@@ -1367,7 +1328,6 @@ export default function App() {
         </div>
 
         <main style={{marginTop: '1.5rem'}}>
-          {/* Dashboard-only: form to create meetings/tasks */}
           {page === 'dashboard' && (
             <form onSubmit={handleCreateEvent} className="panel" style={{
               display: 'grid',
@@ -1405,8 +1365,7 @@ export default function App() {
               </div>
             </form>
           )}
-
-          {/* Dashboard lists */}
+  
           {page === 'dashboard' && (
             <>
               {userProfile.role === 'Admin' ? (
@@ -1561,7 +1520,6 @@ export default function App() {
         />
       )}
 
-      {/* Toast container */}
       <div className="toast-container" aria-live="polite">
         {toasts.map((t) => (
           <div key={t.id} className={`toast ${t.type}`} role="status">
